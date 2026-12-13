@@ -1,5 +1,186 @@
 // Component: Hero
 
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
+
 .hero {
-  // Add component-specific styles here.
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: v.$bg;
+  color: v.$text;
+  font-family: v.$font-family-base;
+
+  &__lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg,
+        v.$grid-line 0 1px,
+        transparent 1px v.$grid-step );
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
+  }
+
+  &__content {
+    position: relative;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 5rem 1.25rem 4rem;
+
+    @media (min-width: 768px) {
+      padding: 7rem 2rem 4rem;
+    }
+  }
+
+  // نوار بالا
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 11px;
+  }
+
+  &__bar-title {
+    margin-left: 0.75rem;
+    letter-spacing: 0.05em;
+    color: v.$muted;
+  }
+
+  // تیتر
+  &__title {
+    font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: v.$text;
+    animation: fade-up 0.6s ease-out both;
+
+    span {
+      color: v.$accent;
+    }
+  }
+
+  &__kicker {
+    margin-top: 1rem;
+    max-width: 42rem;
+    font-size: 1rem;
+    color: v.$text-soft;
+    animation: fade-up 0.6s 0.1s ease-out both;
+
+    @media (min-width: 768px) {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// دایره‌های رنگی
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  &--red {
+    background: #FF5F56;
+  }
+
+  &--yellow {
+    background: #FFBD2E;
+  }
+
+  &--green {
+    background: #27C93F;
+  }
+}
+
+// پنجره‌ی ترمینال
+.terminal {
+  margin-top: 3rem;
+  border: 1px solid v.$border;
+  border-radius: 4px;
+  background: v.$card-bg;
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    font-size: 11px;
+    color: v.$muted;
+    border-bottom: 1px solid v.$border;
+
+    em {
+      font-style: normal;
+      color: v.$accent;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+    font-size: 13px;
+    line-height: 1.65;
+
+    @media (min-width: 768px) {
+      padding: 1.25rem;
+      font-size: 14px;
+    }
+  }
+}
+
+.prompt {
+  color: v.$accent;
+}
+
+.out {
+  padding-left: 1rem;
+  color: v.$text-soft;
+  white-space: pre;
+}
+
+.cmd {
+  animation: slide-in 0.5s var(--d, 0s) ease-out both;
+}
+
+.cursor {
+  margin-left: 0.25rem;
+  color: v.$accent;
+  animation: blink 1s steps(1) infinite;
+}
+
+// انیمیشن‌ها
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }

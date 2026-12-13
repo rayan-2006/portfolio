@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -42,40 +43,68 @@
   <link rel="stylesheet" href="YOUR_BOOTSTRAP_CDN_URL">
 
   <!-- Tailwind CSS CDN -->
-  <script src="YOUR_TAILWIND_CDN_URL"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
   <!-- CSS_FRAMEWORKS -->
 
-  <link
-    rel="stylesheet"
-    href="assets/css/main.css"
-  >
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
 <body>
-  <main id="main-content" class="page-home">
-    <section
-      class="home-hero"
-      aria-labelledby="home-title"
-    >
-      <h1 id="home-title">
-        Your Main Title
-      </h1>
+  <section class="hero">
+    <div class="hero__lines"></div>
 
-      <p>
-        YOUR_SITE_DESCRIPTION
-      </p>
-    </section>
-  </main>
+    <div class="hero__content">
+      <!-- نوار بالای ترمینال -->
+      <div class="hero__bar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="hero__bar-title">rayan.abdi.biz@gmail.com · zsh</span>
+      </div>
 
+      <h1 class="hero__title"
+        style="font-size: clamp(2.25rem, 6.5vw, 4.5rem); line-height: 1.05; color: rgb(229, 233, 240); opacity: 1; transform: none;">
+        Rayan Script<span>.</span></h1>
+      <p class="hero__kicker">Frontend Developer · crafting fast, clean interfaces</p>
+
+      <!-- پنجره‌ی ترمینال -->
+      <div class="terminal">
+        <div class="terminal__head">
+          <span>~/about</span>
+          <span>SSH · 24°C · <em>online</em></span>
+        </div>
+
+        <div class="terminal__body">
+          <div class="cmd" style="--d: .3s">
+            <div><span class="prompt">$</span> whoami</div>
+            <div class="out">rayan.script</div>
+          </div>
+
+          <div class="cmd" style="--d: .5s">
+            <div><span class="prompt">$</span> cat role.txt</div>
+            <div class="out">frontend developer</div>
+            <div class="out">summer intern @ Razorpay</div>
+          </div>
+
+          <div class="cmd" style="--d: .7s">
+            <div><span class="prompt">$</span> ls projects/ --stars</div>
+            <div class="out">typeforge.git 284★</div>
+            <div class="out">sigil-ui.git 91★</div>
+            <div class="out">rauni.tools open-source</div>
+          </div>
+
+          <div class="cmd" style="--d: .9s">
+            <span class="prompt">$</span> scroll<span class="cursor">▍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- JS_FRAMEWORKS -->
-  <script
-    src="assets/js/layout.js"
-    defer
-  ></script>
+  <script src="assets/js/layout.js" defer></script>
 
-  <script
-    src="assets/js/dist/entry-home.js"
-    defer
-  ></script>
+  <script src="assets/js/dist/entry-home.js" defer></script>
 </body>
+
 </html>
