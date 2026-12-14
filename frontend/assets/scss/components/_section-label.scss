@@ -1,0 +1,16 @@
+// Prompt
+
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
+.section-label {
+  display: block;
+  --tw-tracking: .18em;
+  letter-spacing: .18em;
+  margin-bottom: 1rem;
+  font-size: v.$font-size-xs;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: v.$accent;
+}

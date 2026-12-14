@@ -1,0 +1,55 @@
+// Terminal
+
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
+.terminal {
+  margin-top: 3rem;
+  border: 1px solid v.$border;
+  border-radius: v.$radius-md;
+  background: v.$card-bg;
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    font-size: 11px;
+    color: v.$muted;
+    border-bottom: 1px solid v.$border;
+
+    em {
+      font-style: normal;
+      color: v.$accent;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+    font-size: 13px;
+    line-height: 1.65;
+
+    .cmd {
+      animation: v.$slide-in;
+
+      .prompt {
+        color: v.$accent;
+      }
+
+      .out {
+        padding-left: 1rem;
+        color: v.$text-soft;
+        white-space: pre;
+      }
+    }
+
+    @media (min-width: 768px) {
+      padding: 1.25rem;
+      font-size: 14px;
+    }
+  }
+}

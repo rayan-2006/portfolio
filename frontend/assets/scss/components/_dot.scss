@@ -1,0 +1,20 @@
+//dot
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  &--red {
+    background: #FF5F56;
+  }
+
+  &--yellow {
+    background: #FFBD2E;
+  }
+
+  &--green {
+    background: #27C93F;
+  }
+}

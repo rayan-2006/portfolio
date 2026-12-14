@@ -1,3 +1,5 @@
+@use "animations";
+
 // Colors
 $bg: #0A0E14;
 $text: #E5E9F0;
@@ -7,6 +9,7 @@ $text-soft: rgba(229, 233, 240, 0.55);
 $text-faint: rgba(229, 233, 240, 0.35);
 $border: rgba(127, 238, 160, 0.18);
 $card-bg: rgba(229, 233, 240, 0.025);
+$stat-bg: rgba(229, 233, 240, 0.024);
 $grid-line: rgba(127, 238, 160, 0.06);
 
 // Fonts
@@ -32,12 +35,25 @@ $font-size-xl: 20px;
 $font-size-2xl: 24px;
 $font-size-3xl: 32px;
 $font-size-display: 52px;
-
+$font-size-lead-min: 18px;
+$font-size-lead-max: 26px;
+$font-size-lead-fluid: 2.4vw;
 
 // Line Heights
 $line-height-tight: 100%;
 $line-height-base: 24px;
 $line-height-display: 65px;
+$line-height-lead: 1.55;
+
+// Spacing
+$space-xs: 4px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+
+// Sizes
+$max-width-text: 768px;
+$min-width-stat: 160px;
 
 // Border Radius
 $radius-sm: 8px;
@@ -61,5 +77,9 @@ $shadow-XY: 5px 5px 10px #33333375;
 //border
 $border-1 : 1px solid $border;
 
-
+// Grid
 $grid-step: 28px;
+
+//animations
+$slide-in: slide-in 0.5s var(--d, 0s) ease-out both;
+$blink: blink 1s steps(1) infinite;

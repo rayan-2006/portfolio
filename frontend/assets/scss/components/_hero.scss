@@ -12,6 +12,9 @@
   background: v.$bg;
   color: v.$text;
   font-family: v.$font-family-base;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 
   &__lines {
     position: absolute;
@@ -26,7 +29,7 @@
 
   &__content {
     position: relative;
-    max-width: 76rem;
+    max-width: 500rem;
     margin-inline: auto;
     padding: 5rem 1.25rem 4rem;
 
@@ -35,7 +38,7 @@
     }
   }
 
-  // نوار بالا
+  // terminal top bar
   &__bar {
     display: flex;
     align-items: center;
@@ -50,7 +53,7 @@
     color: v.$muted;
   }
 
-  // تیتر
+  // title and kicker
   &__title {
     font-size: clamp(2.25rem, 6.5vw, 4.5rem);
     font-weight: 500;
@@ -74,113 +77,5 @@
     @media (min-width: 768px) {
       font-size: 1.125rem;
     }
-  }
-}
-
-// دایره‌های رنگی
-.dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-
-  &--red {
-    background: #FF5F56;
-  }
-
-  &--yellow {
-    background: #FFBD2E;
-  }
-
-  &--green {
-    background: #27C93F;
-  }
-}
-
-// پنجره‌ی ترمینال
-.terminal {
-  margin-top: 3rem;
-  border: 1px solid v.$border;
-  border-radius: 4px;
-  background: v.$card-bg;
-  overflow: hidden;
-
-  &__head {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.5rem 1rem;
-    font-size: 11px;
-    color: v.$muted;
-    border-bottom: 1px solid v.$border;
-
-    em {
-      font-style: normal;
-      color: v.$accent;
-    }
-  }
-
-  &__body {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.25rem 1rem;
-    font-size: 13px;
-    line-height: 1.65;
-
-    @media (min-width: 768px) {
-      padding: 1.25rem;
-      font-size: 14px;
-    }
-  }
-}
-
-.prompt {
-  color: v.$accent;
-}
-
-.out {
-  padding-left: 1rem;
-  color: v.$text-soft;
-  white-space: pre;
-}
-
-.cmd {
-  animation: slide-in 0.5s var(--d, 0s) ease-out both;
-}
-
-.cursor {
-  margin-left: 0.25rem;
-  color: v.$accent;
-  animation: blink 1s steps(1) infinite;
-}
-
-// انیمیشن‌ها
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(-6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
   }
 }

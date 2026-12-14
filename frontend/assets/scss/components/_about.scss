@@ -1,5 +1,46 @@
 // Component: About
 
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
 .about {
-  // Add component-specific styles here.
+  &__content {
+    @include m.flex-content(column, $gap: f.to-rem(v.$space-xl));
+  }
+
+  p {
+    font-size: clamp(f.to-rem(v.$font-size-lead-min), v.$font-size-lead-fluid, f.to-rem(v.$font-size-lead-max));
+    line-height: v.$line-height-lead;
+    opacity: 1;
+    max-width: f.to-rem(v.$max-width-text);
+  }
+
+  .about__stats {
+    @include m.flex-content(row, $gap: f.to-rem(v.$space-xl));
+    flex-wrap: wrap;
+    margin-top: f.to-rem(v.$space-xl);
+
+    .about__stat {
+      @include m.flex-content(column, $gap: f.to-rem(v.$space-xs));
+      border: v.$border-1;
+      background: v.$stat-bg;
+      opacity: 1;
+      padding: f.to-rem(v.$space-md) f.to-rem(v.$space-lg);
+      min-width: f.to-rem(v.$min-width-stat);
+      border-radius: v.$radius-md;
+    }
+
+    span {
+      font-size: v.$font-size-xs;
+      text-transform: uppercase;
+      color: v.$muted;
+    }
+
+    p {
+      font-size: v.$font-size-2xl;
+      font-weight: v.$font-weight-700;
+      color: v.$text;
+    }
+  }
 }

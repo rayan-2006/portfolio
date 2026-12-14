@@ -1,0 +1,11 @@
+// Cursor
+
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
+.cursor {
+  margin-left: 0.25rem;
+  color: v.$accent;
+  animation: v.$blink;
+}
