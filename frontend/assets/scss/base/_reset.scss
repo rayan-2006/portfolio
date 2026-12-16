@@ -12,6 +12,15 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: v.$bg;
+  color: v.$text;
+}
+
 img,
 picture,
 video,
@@ -29,10 +38,6 @@ ol {
 a {
   text-decoration: none;
   color: inherit;
-
-  &:hover {
-    text-decoration: underline;
-  }
 }
 
 button,
@@ -42,10 +47,6 @@ select {
   font: inherit;
 }
 
-body {
-  background-color: v.$bg;
-  color: v.$text;
-}
 
 section {
   padding-block: clamp(2rem, 5vw, 4rem);

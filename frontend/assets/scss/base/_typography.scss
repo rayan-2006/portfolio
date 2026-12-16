@@ -63,9 +63,8 @@ h2 {
   // Fluid:
   // mobile  -> 2xl
   // desktop -> 3xl
-  font-size: clamp(v.$font-size-2xl,
-      2.5vw,
-      v.$font-size-3xl );
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  color: rgb(229, 233, 240);
 
   line-height: v.$line-height-tight;
   color: v.$text;
