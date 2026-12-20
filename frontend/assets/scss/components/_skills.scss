@@ -1,5 +1,52 @@
 // Component: Skills
 
+@use "../helpers/variables" as v;
+@use "../helpers/functions" as f;
+@use "../helpers/mixins" as m;
+
+
 .skills {
-  // Add component-specific styles here.
+  &-boxs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  &-box {
+    border: v.$border-1;
+    padding: 20px;
+    border-radius: 10px;
+    display: block;
+    gap: 12px;
+
+    & label {
+      font-size: 11px;
+      letter-spacing: 1.76px;
+      line-height: 16.5px;
+      color: #5c6773;
+    }
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      & li {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 13.5px;
+        line-height: 20.25px;
+
+        & span:first-child {
+          color: #7FEEA0;
+        }
+
+        & span:nth-child(2) {
+          color: #E5E9F0;
+        }
+      }
+    }
+
+  }
 }

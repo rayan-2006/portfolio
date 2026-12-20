@@ -365,6 +365,43 @@ section {
   background-color: rgba(127, 238, 160, 0.05);
 }
 
+.skills-boxs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.skills-box {
+  border: 1px solid rgba(127, 238, 160, 0.18);
+  padding: 20px;
+  border-radius: 10px;
+  display: block;
+  gap: 12px;
+}
+.skills-box label {
+  font-size: 11px;
+  letter-spacing: 1.76px;
+  line-height: 16.5px;
+  color: #5c6773;
+}
+.skills-box ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.skills-box ul li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 20.25px;
+}
+.skills-box ul li span:first-child {
+  color: #7FEEA0;
+}
+.skills-box ul li span:nth-child(2) {
+  color: #E5E9F0;
+}
+
 .dot {
   display: inline-block;
   width: 10px;
